@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Easter Celebration - He is Risen</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #c9a227; /* Rich Gold */
+        --primary-light: #fdfaf1;
+        --text-main: #2b2b2b;
+        --text-light: #5c5c5c;
+        --bg-color: #faf8f5;
+        --white: #ffffff;
+        --accent: #8b9973; /* Sage Green */
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      /* Nav */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(250, 248, 245, 0.85);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        z-index: 1000;
+        transition: all 0.4s ease;
+      }
+
+      nav.scrolled {
+        padding: 1rem 5%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        background: rgba(255, 255, 255, 0.98);
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary);
+        text-decoration: none;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Hero Banner */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 140px 5% 80px;
+        background: linear-gradient(
+          135deg,
+          var(--white) 0%,
+          var(--primary-light) 100%
+        );
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -20%;
+        right: -10%;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(
+          circle,
+          rgba(201, 162, 39, 0.06) 0%,
+          rgba(250, 248, 245, 0) 70%
+        );
+        border-radius: 50%;
+        z-index: 0;
+      }
+
+      .hero-container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: row;
+        gap: 50px;
+        align-items: center;
+        flex-wrap: nowrap;
+      }
+
+      .hero-content {
+        flex: 1;
+        animation: fadeInLeft 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        max-width: 600px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 20px;
+        background: rgba(201, 162, 39, 0.1);
+        color: var(--primary);
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 4.5vw, 5rem);
+        color: var(--text-main);
+        margin-bottom: 25px;
+        line-height: 1.1;
+        letter-spacing: -1px;
+      }
+
+      .hero h1 span {
+        color: var(--primary);
+        font-style: italic;
+      }
+
+      .bible-verse {
+        font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+        color: var(--text-light);
+        margin-bottom: 35px;
+        font-weight: 400;
+        line-height: 1.8;
+        border-left: 3px solid var(--primary);
+        padding-left: 20px;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+      }
+
+      .hero-description {
+        font-size: 1.1rem;
+        color: var(--text-light);
+        margin-bottom: 40px;
+        font-weight: 300;
+      }
+
+      /* Hero Images (The Posters) */
+      .hero-visuals {
+        flex: 1.2;
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        gap: 25px;
+        animation: fadeInRight 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        align-items: center;
+        justify-content: center;
+      }
+
+      .poster {
+        flex: 1;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+        transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        background: var(--white);
+        border: 6px solid var(--white);
+      }
+
+      .poster img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .poster:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 50px rgba(0, 0, 0, 0.18);
+      }
+
+      /* Floating decoration */
+      .floating-cross {
+        position: absolute;
+        top: -25px;
+        right: -10px;
+        background: var(--white);
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: var(--primary);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        z-index: 5;
+        animation: float 4s ease-in-out infinite;
+      }
+
+      /* Meaningful Content Section */
+      .content-section {
+        padding: 100px 5%;
+        background: var(--white);
+        text-align: center;
+      }
+
+      .content-container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .content-section h2 {
+        font-size: 2.8rem;
+        color: var(--text-main);
+        margin-bottom: 30px;
+      }
+
+      .content-section p {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        margin-bottom: 25px;
+        font-weight: 300;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 45px;
+        font-size: 1.1rem;
+        text-decoration: none;
+        color: var(--white);
+        background: var(--primary);
+        border-radius: 50px;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 25px rgba(201, 162, 39, 0.3);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-top: 10px;
+      }
+
+      .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(201, 162, 39, 0.45);
+        background: #b5901f;
+      }
+
+      /* Footer */
+      footer {
+        background: #1a1a1a;
+        color: var(--white);
+        text-align: center;
+        padding: 80px 20px 40px;
+      }
+
+      .footer-logo {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 25px;
+      }
+
+      .footer-text {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 30px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      /* Animations classes */
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .fade-in-on-scroll {
+        opacity: 0;
+        transform: translateY(50px);
+        transition:
+          opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+          transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .fade-in-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Media Queries */
+      @media (max-width: 1024px) {
+        .hero-container {
+          flex-direction: column; /* Stack vertically */
+          gap: 50px;
+        }
+        .hero-visuals {
+          order: -1; /* Puts visuals ABOVE text on mobile/tablet */
+          flex-direction: column; /* Stack posters vertically */
+          width: 100%;
+          max-width: 650px;
+          margin: 0 auto;
+          gap: 30px;
+        }
+        .hero-content {
+          order: 1; /* Puts text below visuals */
+          text-align: center;
+          max-width: 800px;
+          margin: 0 auto;
+        }
+        .bible-verse {
+          text-align: left;
+        }
+        .hero-description {
+          margin: 0 auto 40px;
+        }
+        .badge {
+          margin: 0 auto 30px;
+        }
+        .floating-cross {
+          top: -20px;
+          right: 10px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding-top: 110px;
+          padding-bottom: 60px;
+        }
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        .floating-cross {
+          width: 50px;
+          height: 50px;
+          font-size: 1.5rem;
+        }
+        nav .logo {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav id="navbar">
+      <a href="#" class="logo serif">
+        <span style="font-size: 1.4rem">✝</span> Grace
+      </a>
+      <div
+        style="
+          font-weight: 500;
+          font-size: 0.9rem;
+          color: var(--text-main);
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+        "
+      >
+        Holy Easter
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="badge">✝ Easter Celebration</div>
+          <h1>He is <span>Risen</span> Indeed</h1>
+
+          <div class="bible-verse">
+            "Praise be to the God and Father of our Lord Jesus Christ! In his
+            great mercy he has given us new birth into a living hope through the
+            resurrection of Jesus Christ from the dead." <br />
+            <span
+              style="
+                font-size: 0.9em;
+                color: var(--primary);
+                font-family: &quot;Outfit&quot;, sans-serif;
+                font-style: normal;
+                font-weight: 500;
+                display: block;
+                margin-top: 10px;
+              "
+              >— 1 Peter 1:3</span
+            >
+          </div>
+
+          <p class="hero-description">
+            Join us in celebrating the greatest miracle of all. A season of
+            profound hope, unconditional love, and eternal renewal. Christ has
+            conquered death so that we may live in His glorious light.
+          </p>
+
+          <a href="#message" class="btn">Embrace His Grace</a>
+        </div>
+
+        <div class="hero-visuals">
+          <div class="floating-cross">✝</div>
+          <div class="poster poster-1">
+            <img src="./images/img1.jpeg" alt="Easter Celebration Poster 1" />
+          </div>
+          <div class="poster poster-2">
+            <img src="./images/img2.jpeg" alt="Easter Celebration Poster 2" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="message" class="content-section">
+      <div class="content-container fade-in-on-scroll">
+        <h2>The Gift of Eternal Grace</h2>
+        <p>
+          Easter is the cornerstone of our faith—a profound reminder that light
+          will always conquer darkness, and love will always triumph over
+          despair. As we remember the ultimate sacrifice made on the cross, we
+          rejoice in the empty tomb.
+        </p>
+        <p>
+          May the joy of His resurrection fill your home. Let us walk together
+          in unshakeable faith, carrying His love and sharing His light with the
+          world.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-logo serif">Grace</div>
+      <div
+        style="
+          font-family: &quot;Playfair Display&quot;, serif;
+          font-size: 1.2rem;
+          font-style: italic;
+          color: rgba(255, 255, 255, 0.7);
+          margin-bottom: 30px;
+        "
+      >
+        "Jesus said unto her, I am the resurrection, and the life: he that
+        believeth in me, though he were dead, yet shall he live." <br />
+        <span
+          style="
+            font-size: 0.9em;
+            font-family: &quot;Outfit&quot;, sans-serif;
+            font-style: normal;
+          "
+          >— John 11:25</span
+        >
+      </div>
+      <div class="footer-text">
+        © 2026 Grace Easter Celebration. Designed with faith and love.
+      </div>
+    </footer>
+
+    <script>
+      // Navbar scroll effect
+      window.addEventListener("scroll", () => {
+        const nav = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+          nav.classList.add("scrolled");
+        } else {
+          nav.classList.remove("scrolled");
+        }
+      });
+
+      // Intersection Observer for fade-in animations
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.15,
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in-on-scroll").forEach((element) => {
+        observer.observe(element);
+      });
+    </script>
+  </body>
+</html>
